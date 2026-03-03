@@ -852,6 +852,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       } else if (all(n <= 1)) {
         k <- movingRangeLength
         dataCurrentStageVector <- unlist(dataCurrentStage)
+        nStagePoints <- sum(!is.na(dataCurrentStageVector))
+        if (nStagePoints < k) {
+          stop(gettextf("Stage '%1$s' has only %2$s data point(s). For time weighted charts with stage-wise calculations and moving range length %3$s, each stage needs at least %3$s data points.", stage, nStagePoints, k))
+        }
         mrMatrix <- matrix(dataCurrentStageVector[seq((k), length(dataCurrentStageVector))])   # remove first k - 1 elements
         for (j in seq(1, k-1)) {
           mrMatrix <- cbind(mrMatrix, matrix(dataCurrentStageVector[seq(k-j, length(dataCurrentStageVector)-j)]))
@@ -880,6 +884,10 @@ KnownControlStats.RS <- function(N, sigma = 3) {
       } else if (all(n == 1)) {
         k <- movingRangeLength
         dataCurrentStageVector <- unlist(dataCurrentStage)
+        nStagePoints <- sum(!is.na(dataCurrentStageVector))
+        if (nStagePoints < k) {
+          stop(gettextf("Stage '%1$s' has only %2$s data point(s). For time weighted charts with stage-wise calculations and moving range length %3$s, each stage needs at least %3$s data points.", stage, nStagePoints, k))
+        }
         mrMatrix <- matrix(dataCurrentStageVector[seq((k), length(dataCurrentStageVector))])   # remove first k - 1 elements
         for (j in seq(1, k-1)) {
           mrMatrix <- cbind(mrMatrix, matrix(dataCurrentStageVector[seq(k-j, length(dataCurrentStageVector)-j)]))
@@ -1811,4 +1819,3 @@ KnownControlStats.RS <- function(N, sigma = 3) {
                     "rule7", "rule7Value", "rule8", "rule8Value", "rule9", "rule9Value")
   return(dependencies)
 }
-
